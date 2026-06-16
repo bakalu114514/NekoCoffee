@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫咖预约网站 - 首页</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .hero-section {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .carousel-overlay h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-overlay p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+        }
+
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin: 0 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background-color: #ff9a9e;
+            transform: scale(1.2);
+        }
+
+        .carousel-prev,
+        .carousel-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-prev:hover,
+        .carousel-next:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        .flash-sale-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5253 100%);
+            padding: 30px 0;
+            margin: 30px 0;
+            border-radius: 20px;
+        }
+
+        .flash-sale-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .flash-sale-title {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .flash-sale-title i {
+            margin-right: 10px;
+        }
+
+        .flash-sale-countdown {
+            display: flex;
+            align-items: center;
+        }
+
+        .countdown-item {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 0 5px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .flash-sale-items {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            justify-items: center;
+        }
+
+        .flash-sale-item {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            width: 95%;
+            max-width: 240px;
+        }
+
+        .flash-sale-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .flash-sale-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .flash-sale-item-body {
+            padding: 10px;
+        }
+
+        .flash-sale-item-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .flash-sale-item-price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .sale-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .original-price {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .flash-sale-item-progress {
+            height: 5px;
+            background-color: #eee;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ee5253);
+            transition: width 0.5s ease;
+        }
+
+        .quick-entry-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .quick-entry-item {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .quick-entry-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .quick-entry-item i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #ff9a9e;
+        }
+
+        .quick-entry-item h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .quick-entry-item p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .featured-section {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff9a9e, #fecfef);
+            border-radius: 2px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .featured-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .featured-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .featured-card-body {
+            padding: 20px;
+        }
+
+        .featured-card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .featured-card-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .featured-card-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .btn-view-more {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🐱 Neko猫咖</div>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="#">咖啡饮品</a>
+                        <ul class="submenu">
+                            <li><a href="coffee-info.html?category=coffee">咖啡系列</a></li>
+                            <li><a href="coffee-info.html?category=drink">饮品系列</a></li>
+                            <li><a href="coffee-info.html?category=dessert">甜品系列</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="cat-info.html">猫咪信息</a>
+                        <ul class="submenu">
+                            <li><a href="cat-info.html">全部猫咪</a></li>
+                            <li><a href="cat-info.html#booking">预约猫咪</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="personal.html">个人中心</a></li>
+                    <li><a href="message.html">留言板</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索咖啡或猫咪..." id="searchInput">
+                        <button onclick="handleSearch()">🔍</button>
+                    </div>
+                    <span id="userName" style="display: none; color: #fff; margin-right: 15px;"></span>
+                    <a href="login.html" id="loginLink">登录</a>
+                    <a href="register.html" id="registerLink">注册</a>
+                    <a href="personal.html#cart" id="cartLink">购物车 <span class="cart-count" id="cartCount">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <div class="carousel">
+                <div class="carousel-slides" id="carouselSlides">
+                    <div class="carousel-slide">
+                        <img src="images/猫咖环境.jpg" alt="猫咖环境">
+                        <div class="carousel-overlay">
+                            <h2>欢迎来到Neko猫咖</h2>
+                            <p>与可爱猫咪共度美好时光</p>
+                            <a href="cat-info.html" class="btn btn-primary">立即预约</a>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/猫咪互动.jpg" alt="猫咪互动">
+                        <div class="carousel-overlay">
+                            <h2>萌宠互动时光</h2>
+                            <p>与毛茸茸的小伙伴亲密接触</p>
+                            <a href="cat-info.html" class="btn btn-primary">了解猫咪</a>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/咖啡甜品.png" alt="咖啡甜品">
+                        <div class="carousel-overlay">
+                            <h2>精美咖啡甜品</h2>
+                            <p>用心制作每一份美味</p>
+                            <a href="coffee-info.html" class="btn btn-primary">查看菜单</a>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/欢乐时光.png" alt="欢乐时光">
+                        <div class="carousel-overlay">
+                            <h2>温馨欢乐时光</h2>
+                            <p>与好友共享美好回忆</p>
+                            <a href="coffee-info.html" class="btn btn-primary">立即点单</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-prev" onclick="prevSlide()">‹</button>
+                <button class="carousel-next" onclick="nextSlide()">›</button>
+                
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <span class="indicator active" onclick="goToSlide(0)"></span>
+                    <span class="indicator" onclick="goToSlide(1)"></span>
+                    <span class="indicator" onclick="goToSlide(2)"></span>
+                    <span class="indicator" onclick="goToSlide(3)"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="flash-sale-section">
+            <div class="container">
+                <div class="flash-sale-header">
+                    <div class="flash-sale-title">
+                        <i>🔥</i> 限时秒杀
+                    </div>
+                    <div class="flash-sale-countdown" id="flashCountdown">
+                        <span class="countdown-item" id="countdownHours">02</span>
+                        <span>:</span>
+                        <span class="countdown-item" id="countdownMinutes">00</span>
+                        <span>:</span>
+                        <span class="countdown-item" id="countdownSeconds">00</span>
+                    </div>
+                </div>
+                
+                <div class="flash-sale-items" id="flashSaleItems">
+                    <div class="flash-sale-item" onclick="goToCoffee(1)">
+                        <img src="images/拿铁.png" alt="限时特惠拿铁">
+                        <div class="flash-sale-item-body">
+                            <div class="flash-sale-item-title">限时特惠拿铁</div>
+                            <div class="flash-sale-item-price">
+                                <span class="sale-price">¥28</span>
+                            </div>
+                            <div class="flash-sale-item-progress">
+                                <div class="progress-bar" style="width: 64%"></div>
+                            </div>
+                            <div style="color: #999; font-size: 12px;">已售 32/50</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flash-sale-item" onclick="goToCoffee(8)">
+                        <img src="images/猫爪蛋糕.png" alt="猫爪蛋糕秒杀">
+                        <div class="flash-sale-item-body">
+                            <div class="flash-sale-item-title">猫爪蛋糕秒杀</div>
+                            <div class="flash-sale-item-price">
+                                <span class="sale-price">¥22</span>
+                            </div>
+                            <div class="flash-sale-item-progress">
+                                <div class="progress-bar" style="width: 83%"></div>
+                            </div>
+                            <div style="color: #999; font-size: 12px;">已售 25/30</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flash-sale-item" onclick="goToCoffee(1)">
+                        <img src="images/拿铁.png" alt="双人咖啡套餐">
+                        <div class="flash-sale-item-body">
+                            <div class="flash-sale-item-title">双人咖啡套餐</div>
+                            <div class="flash-sale-item-price">
+                                <span class="sale-price">¥56</span>
+                            </div>
+                            <div class="flash-sale-item-progress">
+                                <div class="progress-bar" style="width: 75%"></div>
+                            </div>
+                            <div style="color: #999; font-size: 12px;">已售 15/20</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flash-sale-item" onclick="goToCoffee(5)">
+                        <img src="images/抹茶拿铁.png" alt="抹茶拿铁特惠">
+                        <div class="flash-sale-item-body">
+                            <div class="flash-sale-item-title">抹茶拿铁特惠</div>
+                            <div class="flash-sale-item-price">
+                                <span class="sale-price">¥30</span>
+                            </div>
+                            <div class="flash-sale-item-progress">
+                                <div class="progress-bar" style="width: 70%"></div>
+                            </div>
+                            <div style="color: #999; font-size: 12px;">已售 28/40</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-entry-section">
+            <div class="quick-entry-item" onclick="window.location.href='cat-info.html'">
+                <i>🐱</i>
+                <h3>猫咪互动</h3>
+                <p>与可爱猫咪亲密接触</p>
+            </div>
+            <div class="quick-entry-item" onclick="window.location.href='coffee-info.html'">
+                <i>☕</i>
+                <h3>咖啡饮品</h3>
+                <p>精选咖啡豆现磨现煮</p>
+            </div>
+            <div class="quick-entry-item" onclick="window.location.href='coffee-info.html?category=dessert'">
+                <i>🍰</i>
+                <h3>精美甜品</h3>
+                <p>手工制作美味甜点</p>
+            </div>
+            <div class="quick-entry-item" onclick="window.location.href='personal.html'">
+                <i>👤</i>
+                <h3>个人中心</h3>
+                <p>查看订单与收藏</p>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <h2 class="section-title">人气推荐</h2>
+            <div class="featured-grid">
+                <div class="featured-card" onclick="goToCoffee(1)">
+                    <img src="images/拿铁.png" alt="拿铁">
+                    <div class="featured-card-body">
+                        <div class="featured-card-title">拿铁咖啡</div>
+                        <div class="featured-card-desc">香浓咖啡与丝滑牛奶的完美结合，口感醇厚</div>
+                        <div class="featured-card-price">¥28</div>
+                    </div>
+                </div>
+                
+                <div class="featured-card" onclick="goToCoffee(5)">
+                    <img src="images/抹茶拿铁.png" alt="抹茶拿铁">
+                    <div class="featured-card-body">
+                        <div class="featured-card-title">抹茶拿铁</div>
+                        <div class="featured-card-desc">日式抹茶与牛奶的清新组合，茶香四溢</div>
+                        <div class="featured-card-price">¥30</div>
+                    </div>
+                </div>
+                
+                <div class="featured-card" onclick="goToCoffee(7)">
+                    <img src="images/提拉米苏.png" alt="提拉米苏">
+                    <div class="featured-card-body">
+                        <div class="featured-card-title">提拉米苏</div>
+                        <div class="featured-card-desc">意大利经典甜品，咖啡与马斯卡彭的完美融合</div>
+                        <div class="featured-card-price">¥28</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-view-more">
+                <a href="coffee-info.html" class="btn btn-secondary">查看更多商品</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="#">品牌故事</a></li>
+                        <li><a href="#">门店信息</a></li>
+                        <li><a href="#">招聘信息</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>服务支持</h3>
+                    <ul>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>营业时间</h3>
+                    <p>周一至周五：10:00 - 22:00</p>
+                    <p>周末及节假日：09:00 - 23:00</p>
+                    <p>电话：138-0000-0000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Neko猫咖 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        
+        function showSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            const slidesContainer = document.getElementById('carouselSlides');
+            slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            document.querySelectorAll('.indicator').forEach((ind, i) => {
+                ind.classList.toggle('active', i === currentSlide);
+            });
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        function goToSlide(index) {
+            showSlide(index);
+        }
+        
+        setInterval(nextSlide, 5000);
+
+        function updateCountdown() {
+            const endTime = Date.now() + 2 * 60 * 60 * 1000;
+            
+            setInterval(() => {
+                const now = Date.now();
+                const diff = endTime - now;
+                
+                if (diff <= 0) {
+                    document.getElementById('countdownHours').textContent = '00';
+                    document.getElementById('countdownMinutes').textContent = '00';
+                    document.getElementById('countdownSeconds').textContent = '00';
+                    return;
+                }
+                
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdownHours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('countdownMinutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('countdownSeconds').textContent = String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+        
+        updateCountdown();
+
+        function handleSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const keyword = searchInput.value.trim().toLowerCase();
+            
+            if (!keyword) {
+                utils.showNotification('请输入搜索关键词', 'warning');
+                return;
+            }
+            
+            if (keyword.includes('猫') || keyword.includes('咪')) {
+                window.location.href = 'cat-info.html?search=' + encodeURIComponent(keyword);
+            } else {
+                window.location.href = 'coffee-info.html?search=' + encodeURIComponent(keyword);
+            }
+        }
+        
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
+        });
+
+        function goToCoffee(productId) {
+            window.location.href = `coffee-info.html?id=${productId}`;
+        }
+
+        function updateCartCount() {
+            const cart = storage.getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function updateUserStatus() {
+            const user = storage.getUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username;
+                document.getElementById('userName').style.display = 'inline';
+                document.getElementById('loginLink').style.display = 'none';
+                document.getElementById('registerLink').style.display = 'none';
+            }
+        }
+
+        updateCartCount();
+        updateUserStatus();
+    </script>
+</body>
+</html>

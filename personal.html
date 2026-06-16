@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫咖预约网站 - 个人中心</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .personal-container {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-profile {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 25px;
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            margin: 0 auto 15px;
+        }
+
+        .user-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .user-role {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-bottom: 15px;
+        }
+
+        .nav-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            background-color: #fff5f5;
+            color: #ff9a9e;
+        }
+
+        .nav-menu li a.active {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #fff;
+        }
+
+        .main-content {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ff9a9e;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-item label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .info-item input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .info-item input:focus {
+            outline: none;
+            border-color: #ff9a9e;
+        }
+
+        .btn-save {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .quantity-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .quantity-value {
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .btn-delete {
+            padding: 8px 16px;
+            background-color: #fff;
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-delete:hover {
+            background-color: #fff0f0;
+        }
+
+        .cart-summary {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .btn-checkout {
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+        }
+
+        .empty-cart i {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .order-card {
+            border: 1px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-id {
+            font-weight: bold;
+        }
+
+        .order-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .order-status.paid {
+            background-color: #e8f5e9;
+            color: #27ae60;
+        }
+
+        .order-status.delivered {
+            background-color: #fff3e0;
+            color: #f39c12;
+        }
+
+        .order-items {
+            padding: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .order-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .order-item-price {
+            color: #666;
+        }
+
+        .order-summary {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            background-color: #fafafa;
+        }
+
+        .booking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .booking-card {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .booking-cat-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .booking-info {
+            flex: 1;
+        }
+
+        .booking-cat-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .booking-detail {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .btn-logout {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #fff;
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #fff0f0;
+        }
+
+        .login-prompt {
+            text-align: center;
+            padding: 80px;
+        }
+
+        .login-prompt i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #ff9a9e;
+        }
+
+        .login-prompt h3 {
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .login-prompt p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .login-prompt .btn {
+            margin: 0 10px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🐱 Neko猫咖</div>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="coffee-info.html">咖啡饮品</a>
+                        <ul class="submenu">
+                            <li><a href="coffee-info.html?category=coffee">咖啡系列</a></li>
+                            <li><a href="coffee-info.html?category=drink">饮品系列</a></li>
+                            <li><a href="coffee-info.html?category=dessert">甜品系列</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="cat-info.html">猫咪信息</a></li>
+                    <li><a href="personal.html" style="background-color: rgba(255, 255, 255, 0.3);">个人中心</a></li>
+                    <li><a href="message.html">留言板</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <span id="userName" style="display: none; color: #fff; margin-right: 15px;"></span>
+                    <a href="login.html" id="loginLink">登录</a>
+                    <a href="register.html" id="registerLink">注册</a>
+                    <a href="personal.html#cart" id="cartLink">购物车 <span class="cart-count" id="cartCount">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="personal-container" id="personalContainer">
+            <div class="login-prompt">
+                <i>🔒</i>
+                <h3>请先登录</h3>
+                <p>登录后才能查看个人中心信息</p>
+                <a href="login.html" class="btn btn-primary">立即登录</a>
+                <a href="register.html" class="btn btn-secondary">注册账号</a>
+            </div>
+        </div>
+        
+        <div class="personal-container" id="personalContent" style="display: none;">
+            <div class="sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-name" id="userNameDisplay"></div>
+                    <div class="user-role" id="userRole"></div>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="#profile" class="active" onclick="showTab('profile')"><i>👤</i> 个人信息</a></li>
+                    <li><a href="#cart" onclick="showTab('cart')"><i>🛒</i> 购物车</a></li>
+                    <li><a href="#orders" onclick="showTab('orders')"><i>📋</i> 我的订单</a></li>
+                    <li><a href="#bookings" onclick="showTab('bookings')"><i>🐱</i> 猫咪预约</a></li>
+                </ul>
+                
+                <button class="btn-logout" onclick="logout()">退出登录</button>
+            </div>
+            
+            <div class="main-content">
+                <div id="profile" class="tab-content active">
+                    <h2 class="section-title">👤 个人信息</h2>
+                    <form id="profileForm">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>用户名</label>
+                                <input type="text" id="profileUsername" readonly>
+                            </div>
+                            <div class="info-item">
+                                <label>邮箱</label>
+                                <input type="email" id="profileEmail">
+                            </div>
+                            <div class="info-item">
+                                <label>手机号</label>
+                                <input type="text" id="profilePhone">
+                            </div>
+                            <div class="info-item">
+                                <label>角色</label>
+                                <input type="text" id="profileRole" readonly>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-save">保存修改</button>
+                    </form>
+                </div>
+                
+                <div id="cart" class="tab-content">
+                    <h2 class="section-title">🛒 购物车</h2>
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart">
+                            <i>🛒</i>
+                            <p>购物车是空的</p>
+                            <a href="coffee-info.html" class="btn btn-primary">去逛逛</a>
+                        </div>
+                    </div>
+                    <div class="cart-summary" id="cartSummary" style="display: none;">
+                        <div class="cart-total">合计：¥<span id="totalPrice">0</span></div>
+                        <button class="btn-checkout" onclick="checkout()">结算</button>
+                    </div>
+                </div>
+                
+                <div id="orders" class="tab-content">
+                    <h2 class="section-title">📋 我的订单</h2>
+                    <div class="orders-list" id="ordersList">
+                        <div class="empty-cart">
+                            <i>📦</i>
+                            <p>暂无订单</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="bookings" class="tab-content">
+                    <h2 class="section-title">🐱 猫咪预约</h2>
+                    <div class="booking-list" id="bookingList">
+                        <div class="empty-cart">
+                            <i>🐱</i>
+                            <p>暂无预约记录</p>
+                            <a href="cat-info.html" class="btn btn-primary">去预约</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="#">品牌故事</a></li>
+                        <li><a href="#">门店信息</a></li>
+                        <li><a href="#">招聘信息</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>服务支持</h3>
+                    <ul>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>营业时间</h3>
+                    <p>周一至周五：10:00 - 22:00</p>
+                    <p>周末及节假日：09:00 - 23:00</p>
+                    <p>电话：138-0000-0000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Neko猫咖 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.nav-menu li a').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function logout() {
+            storage.clearUser();
+            utils.showNotification('已退出登录', 'success');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        function loadUserInfo() {
+            const user = storage.getUser();
+            if (!user) {
+                document.getElementById('personalContainer').style.display = 'flex';
+                document.getElementById('personalContent').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('personalContainer').style.display = 'none';
+            document.getElementById('personalContent').style.display = 'flex';
+            
+            document.getElementById('userNameDisplay').textContent = user.username;
+            document.getElementById('userRole').textContent = user.role === 'admin' ? '管理员' : '普通用户';
+            document.getElementById('profileUsername').value = user.username;
+            document.getElementById('profileEmail').value = user.email || '';
+            document.getElementById('profilePhone').value = user.phone || '';
+            document.getElementById('profileRole').value = user.role === 'admin' ? '管理员' : '普通用户';
+        }
+
+        function loadCart() {
+            const cart = storage.getCart();
+            
+            if (cart.length === 0) {
+                document.getElementById('cartItems').innerHTML = `
+                    <div class="empty-cart">
+                        <i>🛒</i>
+                        <p>购物车是空的</p>
+                        <a href="coffee-info.html" class="btn btn-primary">去逛逛</a>
+                    </div>
+                `;
+                document.getElementById('cartSummary').style.display = 'none';
+                return;
+            }
+            
+            let totalPrice = 0;
+            const cartHTML = cart.map(item => {
+                totalPrice += item.price * item.quantity;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">¥${item.price}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span class="quantity-value">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="btn-delete" onclick="removeFromCart(${item.id})">删除</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('cartItems').innerHTML = cartHTML;
+            document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+            document.getElementById('cartSummary').style.display = 'flex';
+        }
+
+        function updateQuantity(productId, delta) {
+            const cart = storage.getCart();
+            const item = cart.find(i => i.id === productId);
+            
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    storage.setCart(cart);
+                    loadCart();
+                    updateCartCount();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            storage.removeFromCart(productId);
+            loadCart();
+            updateCartCount();
+            utils.showNotification('已从购物车移除', 'success');
+        }
+
+        function checkout() {
+            const user = storage.getUser();
+            if (!user) {
+                utils.showNotification('请先登录！', 'error');
+                return;
+            }
+            
+            const cart = storage.getCart();
+            if (cart.length === 0) {
+                utils.showNotification('购物车为空！', 'warning');
+                return;
+            }
+            
+            const order = {
+                id: utils.generateId(),
+                items: cart,
+                total: cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+                status: 'paid',
+                createTime: new Date().toLocaleString(),
+                username: user.username
+            };
+            
+            storage.saveOrder(order);
+            storage.clearCart();
+            
+            utils.showModal('下单成功！', '订单已提交，感谢您的购买！', '');
+            
+            loadCart();
+            updateCartCount();
+        }
+
+        function loadOrders() {
+            const orders = storage.getOrders();
+            
+            if (orders.length === 0) {
+                document.getElementById('ordersList').innerHTML = `
+                    <div class="empty-cart">
+                        <i>📦</i>
+                        <p>暂无订单</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const ordersHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <span class="order-id">订单号：${order.id}</span>
+                        <span class="order-status ${order.status}">${order.status === 'paid' ? '已支付' : '已送达'}</span>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <img src="${item.image}" alt="${item.name}" class="order-item-image">
+                                <div class="order-item-info">
+                                    <div class="order-item-name">${item.name}</div>
+                                    <div class="order-item-price">¥${item.price} x ${item.quantity}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-summary">
+                        <span>下单时间：${order.createTime}</span>
+                        <span style="font-weight: bold; color: #ff6b6b;">¥${order.total.toFixed(2)}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('ordersList').innerHTML = ordersHTML;
+        }
+
+        function loadBookings() {
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            
+            if (bookings.length === 0) {
+                document.getElementById('bookingList').innerHTML = `
+                    <div class="empty-cart">
+                        <i>🐱</i>
+                        <p>暂无预约记录</p>
+                        <a href="cat-info.html" class="btn btn-primary">去预约</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const cats = mockData.cats;
+            const bookingsHTML = bookings.map(booking => {
+                const cat = cats.find(c => c.id === booking.catId);
+                return `
+                    <div class="booking-card">
+                        <img src="${cat?.image || ''}" alt="${booking.catName}" class="booking-cat-image">
+                        <div class="booking-info">
+                            <div class="booking-cat-name">🐱 ${booking.catName}</div>
+                            <div class="booking-detail">📅 预约日期：${booking.date}</div>
+                            <div class="booking-detail">⏰ 预约时间：${booking.time}</div>
+                            <div class="booking-detail">⏱️ 时长：${booking.duration}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('bookingList').innerHTML = bookingsHTML;
+        }
+
+        function updateCartCount() {
+            const cart = storage.getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function updateUserStatus() {
+            const user = storage.getUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username;
+                document.getElementById('userName').style.display = 'inline';
+                document.getElementById('loginLink').style.display = 'none';
+                document.getElementById('registerLink').style.display = 'none';
+            }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = storage.getUser();
+            user.email = document.getElementById('profileEmail').value;
+            user.phone = document.getElementById('profilePhone').value;
+            
+            storage.setUser(user);
+            utils.showNotification('信息更新成功！', 'success');
+        });
+
+        window.addEventListener('load', function() {
+            loadUserInfo();
+            loadCart();
+            loadOrders();
+            loadBookings();
+            updateCartCount();
+            updateUserStatus();
+            
+            const hash = window.location.hash.slice(1);
+            if (hash && ['profile', 'cart', 'orders', 'bookings'].includes(hash)) {
+                showTab(hash);
+            }
+        });
+    </script>
+</body>
+</html>

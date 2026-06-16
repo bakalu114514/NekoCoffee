@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫咖预约网站 - 猫咪信息</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .cats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .cat-card {
+            background-color: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .cat-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .cat-card-body {
+            padding: 20px;
+        }
+
+        .cat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cat-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .cat-breed {
+            background-color: #fff0f0;
+            color: #ff9a9e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .cat-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .cat-info-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .cat-info-item i {
+            margin-right: 5px;
+            color: #ff9a9e;
+        }
+
+        .cat-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn-book {
+            width: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+        }
+
+        .modal-content {
+            max-width: 500px;
+        }
+
+        .cat-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            font-style: italic;
+        }
+
+        .booking-form {
+            margin-top: 20px;
+        }
+
+        .booking-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .booking-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .booking-form select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .booking-form select:focus {
+            outline: none;
+            border-color: #ff9a9e;
+        }
+
+        .booking-date {
+            display: flex;
+            gap: 10px;
+        }
+
+        .booking-date input {
+            flex: 1;
+        }
+
+        .selected-cat-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .selected-cat-info img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .selected-cat-info .cat-details h4 {
+            margin-bottom: 5px;
+        }
+
+        .selected-cat-info .cat-details p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+
+        .search-bar input {
+            padding: 12px 20px;
+            width: 300px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 16px;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #ff9a9e;
+        }
+
+        .search-bar button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .search-bar button:hover {
+            transform: translateY(-2px);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 8px 20px;
+            background-color: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-color: #ff9a9e;
+            color: #fff;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+
+        .no-results i {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🐱 Neko猫咖</div>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="coffee-info.html">咖啡饮品</a>
+                        <ul class="submenu">
+                            <li><a href="coffee-info.html?category=coffee">咖啡系列</a></li>
+                            <li><a href="coffee-info.html?category=drink">饮品系列</a></li>
+                            <li><a href="coffee-info.html?category=dessert">甜品系列</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="cat-info.html" style="background-color: rgba(255, 255, 255, 0.3);">猫咪信息</a></li>
+                    <li><a href="personal.html">个人中心</a></li>
+                    <li><a href="message.html">留言板</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索猫咪..." id="catSearch">
+                        <button onclick="searchCats()">🔍</button>
+                    </div>
+                    <span id="userName" style="display: none; color: #fff; margin-right: 15px;"></span>
+                    <a href="login.html" id="loginLink">登录</a>
+                    <a href="register.html" id="registerLink">注册</a>
+                    <a href="personal.html#cart" id="cartLink">购物车 <span class="cart-count" id="cartCount">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="text-align: center; margin: 30px 0; font-size: 32px; color: #333;">🐱 猫咪乐园</h1>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="搜索猫咪名字或品种...">
+            <button onclick="searchCats()">搜索</button>
+        </div>
+        
+        <div class="filter-tabs">
+            <div class="filter-tab active" onclick="filterCats('all')">全部</div>
+            <div class="filter-tab" onclick="filterCats('橘猫')">橘猫</div>
+            <div class="filter-tab" onclick="filterCats('英短')">英短</div>
+            <div class="filter-tab" onclick="filterCats('黑猫')">黑猫</div>
+            <div class="filter-tab" onclick="filterCats('三花猫')">三花猫</div>
+            <div class="filter-tab" onclick="filterCats('布偶猫')">布偶猫</div>
+            <div class="filter-tab" onclick="filterCats('美短')">美短</div>
+        </div>
+        
+        <div class="cats-container" id="catsContainer">
+            <div class="cat-card" onclick="showCatModal(1)">
+                <img src="images/橘子.jpg" alt="橘子">
+                <div class="cat-card-body">
+                    <div class="cat-card-header">
+                        <span class="cat-name">橘子</span>
+                        <span class="cat-breed">橘猫</span>
+                    </div>
+                    <div class="cat-info">
+                        <span class="cat-info-item"><i>🐾</i> 2岁</span>
+                        <span class="cat-info-item"><i>💕</i> 温顺粘人</span>
+                    </div>
+                    <div class="cat-desc">橘猫中的战斗机，最喜欢吃零食，一听到开罐头的声音就会飞奔过来。</div>
+                    <button class="btn-book">立即预约</button>
+                </div>
+            </div>
+            
+            <div class="cat-card" onclick="showCatModal(2)">
+                <img src="images/雪球.jpg" alt="雪球">
+                <div class="cat-card-body">
+                    <div class="cat-card-header">
+                        <span class="cat-name">雪球</span>
+                        <span class="cat-breed">英短</span>
+                    </div>
+                    <div class="cat-info">
+                        <span class="cat-info-item"><i>🐾</i> 1岁</span>
+                        <span class="cat-info-item"><i>💕</i> 高冷傲娇</span>
+                    </div>
+                    <div class="cat-desc">纯白的毛发像雪一样，虽然看起来高冷，但其实很喜欢被抚摸下巴。</div>
+                    <button class="btn-book">立即预约</button>
+                </div>
+            </div>
+            
+            <div class="cat-card" onclick="showCatModal(3)">
+                <img src="images/黑炭.jpg" alt="黑炭">
+                <div class="cat-card-body">
+                    <div class="cat-card-header">
+                        <span class="cat-name">黑炭</span>
+                        <span class="cat-breed">黑猫</span>
+                    </div>
+                    <div class="cat-info">
+                        <span class="cat-info-item"><i>🐾</i> 3岁</span>
+                        <span class="cat-info-item"><i>💕</i> 活泼好动</span>
+                    </div>
+                    <div class="cat-desc">全身漆黑发亮，眼睛像绿宝石一样，最喜欢玩逗猫棒。</div>
+                    <button class="btn-book">立即预约</button>
+                </div>
+            </div>
+            
+            <div class="cat-card" onclick="showCatModal(4)">
+                <img src="images/花花.jpg" alt="花花">
+                <div class="cat-card-body">
+                    <div class="cat-card-header">
+                        <span class="cat-name">花花</span>
+                        <span class="cat-breed">三花猫</span>
+                    </div>
+                    <div class="cat-info">
+                        <span class="cat-info-item"><i>🐾</i> 2岁</span>
+                        <span class="cat-info-item"><i>💕</i> 聪明伶俐</span>
+                    </div>
+                    <div class="cat-desc">三色毛发搭配得恰到好处，会各种小把戏，是店里的明星猫。</div>
+                    <button class="btn-book">立即预约</button>
+                </div>
+            </div>
+            
+            <div class="cat-card" onclick="showCatModal(5)">
+                <img src="images/年糕.jpg" alt="年糕">
+                <div class="cat-card-body">
+                    <div class="cat-card-header">
+                        <span class="cat-name">年糕</span>
+                        <span class="cat-breed">布偶猫</span>
+                    </div>
+                    <div class="cat-info">
+                        <span class="cat-info-item"><i>🐾</i> 1岁</span>
+                        <span class="cat-info-item"><i>💕</i> 温柔似水</span>
+                    </div>
+                    <div class="cat-desc">蓝眼睛像大海一样深邃，性格超级温柔，任人揉捏。</div>
+                    <button class="btn-book">立即预约</button>
+                </div>
+            </div>
+            
+            <div class="cat-card" onclick="showCatModal(6)">
+                <img src="images/虎斑.jpg" alt="虎斑">
+                <div class="cat-card-body">
+                    <div class="cat-card-header">
+                        <span class="cat-name">虎斑</span>
+                        <span class="cat-breed">美短</span>
+                    </div>
+                    <div class="cat-info">
+                        <span class="cat-info-item"><i>🐾</i> 4岁</span>
+                        <span class="cat-info-item"><i>💕</i> 忠诚护主</span>
+                    </div>
+                    <div class="cat-desc">标准的美国短毛猫，虎斑花纹非常漂亮，对主人非常忠诚。</div>
+                    <button class="btn-book">立即预约</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="#">品牌故事</a></li>
+                        <li><a href="#">门店信息</a></li>
+                        <li><a href="#">招聘信息</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>服务支持</h3>
+                    <ul>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>营业时间</h3>
+                    <p>周一至周五：10:00 - 22:00</p>
+                    <p>周末及节假日：09:00 - 23:00</p>
+                    <p>电话：138-0000-0000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Neko猫咖 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="selected-cat-info" id="selectedCatInfo">
+                <img src="" alt="" id="modalCatImage">
+                <div class="cat-details">
+                    <h4 id="modalCatName"></h4>
+                    <p id="modalCatBreed"></p>
+                    <p id="modalCatDescription" class="cat-description"></p>
+                </div>
+            </div>
+            
+            <h3>🐱 预约猫咪互动</h3>
+            
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <label for="bookingDate">选择日期</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookingTime">选择时间</label>
+                    <select id="bookingTime" required>
+                        <option value="">请选择时间</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookingDuration">预约时长</label>
+                    <select id="bookingDuration" required>
+                        <option value="1">1小时</option>
+                        <option value="2">2小时</option>
+                        <option value="3">3小时</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">确认预约</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        const cats = mockData.cats;
+        let currentCatId = null;
+
+        function showCatModal(catId) {
+            currentCatId = catId;
+            const cat = cats.find(c => c.id === catId);
+            
+            if (!cat) return;
+            
+            document.getElementById('modalCatImage').src = cat.image;
+            document.getElementById('modalCatName').textContent = cat.name;
+            document.getElementById('modalCatBreed').textContent = cat.breed + ' · ' + cat.age + ' · ' + cat.personality;
+            document.getElementById('modalCatDescription').textContent = cat.description;
+            
+            const timeSelect = document.getElementById('bookingTime');
+            timeSelect.innerHTML = '<option value="">请选择时间</option>';
+            
+            cat.availableTime.forEach(time => {
+                const option = document.createElement('option');
+                option.value = time;
+                option.textContent = time;
+                timeSelect.appendChild(option);
+            });
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+            
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = storage.getUser();
+            if (!user) {
+                utils.showNotification('请先登录！', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+                return;
+            }
+            
+            const cat = cats.find(c => c.id === currentCatId);
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const duration = document.getElementById('bookingDuration').value;
+            
+            const bookingInfo = {
+                id: utils.generateId(),
+                catId: cat.id,
+                catName: cat.name,
+                date: date,
+                time: time,
+                duration: duration + '小时',
+                username: user.username,
+                createTime: new Date().toLocaleString()
+            };
+            
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            bookings.push(bookingInfo);
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+            
+            document.getElementById('bookingModal').classList.remove('active');
+            
+            utils.showModal('预约成功！', `您已成功预约${cat.name}，时间：${date} ${time}，时长：${duration}小时。`, '');
+        });
+
+        function searchCats() {
+            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+            
+            const filteredCats = cats.filter(cat => 
+                cat.name.toLowerCase().includes(keyword) ||
+                cat.breed.toLowerCase().includes(keyword) ||
+                cat.personality.toLowerCase().includes(keyword)
+            );
+            
+            displayCats(filteredCats);
+        }
+
+        function filterCats(breed) {
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (breed === 'all') {
+                displayCats(cats);
+            } else {
+                const filteredCats = cats.filter(cat => cat.breed === breed);
+                displayCats(filteredCats);
+            }
+        }
+
+        function displayCats(catList) {
+            const container = document.getElementById('catsContainer');
+            
+            if (catList.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <i>😿</i>
+                        <p>没有找到符合条件的猫咪</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = catList.map(cat => `
+                <div class="cat-card" onclick="showCatModal(${cat.id})">
+                    <img src="${cat.image}" alt="${cat.name}">
+                    <div class="cat-card-body">
+                        <div class="cat-card-header">
+                            <span class="cat-name">${cat.name}</span>
+                            <span class="cat-breed">${cat.breed}</span>
+                        </div>
+                        <div class="cat-info">
+                            <span class="cat-info-item"><i>🐾</i> ${cat.age}</span>
+                            <span class="cat-info-item"><i>💕</i> ${cat.personality}</span>
+                        </div>
+                        <div class="cat-desc">${cat.description}</div>
+                        <button class="btn-book">立即预约</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('catSearch').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchCats();
+            }
+        });
+
+        function updateCartCount() {
+            const cart = storage.getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function updateUserStatus() {
+            const user = storage.getUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username;
+                document.getElementById('userName').style.display = 'inline';
+                document.getElementById('loginLink').style.display = 'none';
+                document.getElementById('registerLink').style.display = 'none';
+            }
+        }
+
+        updateCartCount();
+        updateUserStatus();
+    </script>
+</body>
+</html>

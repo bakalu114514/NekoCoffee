@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫咖预约网站 - 留言板</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .message-container {
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .message-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .message-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .message-header p {
+            color: #666;
+        }
+
+        .message-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .message-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .message-form textarea:focus {
+            outline: none;
+            border-color: #ff9a9e;
+            box-shadow: 0 0 0 3px rgba(255, 154, 158, 0.2);
+        }
+
+        .message-form .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .message-form .char-count {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message-card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .message-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .message-header-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .message-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .message-user-info {
+            flex: 1;
+        }
+
+        .message-username {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .message-time {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .message-content {
+            color: #333;
+            line-height: 1.7;
+            font-size: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            background-color: #f5f5f5;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: #fff0f0;
+            color: #ff9a9e;
+        }
+
+        .empty-messages {
+            text-align: center;
+            padding: 60px;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .empty-messages i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #ff9a9e;
+        }
+
+        .empty-messages h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .empty-messages p {
+            color: #666;
+        }
+
+        .login-prompt {
+            text-align: center;
+            padding: 40px;
+            background-color: #fff5f5;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .login-prompt p {
+            color: #ff9a9e;
+            margin-bottom: 15px;
+        }
+
+        .login-prompt a {
+            margin: 0 10px;
+        }
+
+        .message-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff9a9e;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🐱 Neko猫咖</div>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="coffee-info.html">咖啡饮品</a>
+                        <ul class="submenu">
+                            <li><a href="coffee-info.html?category=coffee">咖啡系列</a></li>
+                            <li><a href="coffee-info.html?category=drink">饮品系列</a></li>
+                            <li><a href="coffee-info.html?category=dessert">甜品系列</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="cat-info.html">猫咪信息</a></li>
+                    <li><a href="personal.html">个人中心</a></li>
+                    <li><a href="message.html" style="background-color: rgba(255, 255, 255, 0.3);">留言板</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <span id="userName" style="display: none; color: #fff; margin-right: 15px;"></span>
+                    <a href="login.html" id="loginLink">登录</a>
+                    <a href="register.html" id="registerLink">注册</a>
+                    <a href="personal.html#cart" id="cartLink">购物车 <span class="cart-count" id="cartCount">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="message-container">
+            <div class="message-header">
+                <h1>💬 留言板</h1>
+                <p>分享您在Neko猫咖的美好时光</p>
+            </div>
+
+            <div class="message-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalMessages">0</div>
+                    <div class="stat-label">总留言数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="todayMessages">0</div>
+                    <div class="stat-label">今日留言</div>
+                </div>
+            </div>
+
+            <div class="message-form" id="messageForm">
+                <textarea id="messageContent" placeholder="写下您的留言...（最多500字）"></textarea>
+                <div class="form-footer">
+                    <span class="char-count" id="charCount">0/500</span>
+                    <button class="btn btn-primary" onclick="submitMessage()">发布留言</button>
+                </div>
+            </div>
+
+            <div class="login-prompt" id="loginPrompt" style="display: none;">
+                <p>👤 请登录后发布留言</p>
+                <a href="login.html" class="btn btn-primary">立即登录</a>
+                <a href="register.html" class="btn btn-secondary">注册账号</a>
+            </div>
+
+            <div class="message-list" id="messageList">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="#">品牌故事</a></li>
+                        <li><a href="#">门店信息</a></li>
+                        <li><a href="#">招聘信息</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>服务支持</h3>
+                    <ul>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>营业时间</h3>
+                    <p>周一至周五：10:00 - 22:00</p>
+                    <p>周末及节假日：09:00 - 23:00</p>
+                    <p>电话：138-0000-0000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Neko猫咖 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script>
+        const messages = mockData.messages;
+
+        function loadMessages() {
+            const storedMessages = storage.getMessages();
+            const allMessages = [...storedMessages, ...messages];
+            
+            document.getElementById('totalMessages').textContent = allMessages.length;
+            
+            const today = new Date().toDateString();
+            const todayCount = allMessages.filter(m => {
+                const msgDate = new Date(m.time);
+                return msgDate.toDateString() === today;
+            }).length;
+            document.getElementById('todayMessages').textContent = todayCount;
+            
+            if (allMessages.length === 0) {
+                document.getElementById('messageList').innerHTML = `
+                    <div class="empty-messages">
+                        <i>💬</i>
+                        <h3>暂无留言</h3>
+                        <p>成为第一个留言的人吧！</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const messagesHTML = allMessages.map(msg => `
+                <div class="message-card">
+                    <div class="message-header-row">
+                        <div class="message-avatar">
+                            <img src="${msg.avatar || 'https://neeko-copilot.bytedance.net/api/text_to_image?prompt=cute%20avatar%20cartoon%20style&image_size=square'}" alt="${msg.username}">
+                        </div>
+                        <div class="message-user-info">
+                            <div class="message-username">${msg.username}</div>
+                            <div class="message-time">${msg.time}</div>
+                        </div>
+                    </div>
+                    <div class="message-content">${msg.content}</div>
+                    <div class="message-actions">
+                        <button class="action-btn" onclick="likeMessage(${msg.id})">
+                            <span>👍</span>
+                            <span>点赞</span>
+                        </button>
+                        <button class="action-btn" onclick="replyMessage(${msg.id})">
+                            <span>💬</span>
+                            <span>回复</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('messageList').innerHTML = messagesHTML;
+        }
+
+        function submitMessage() {
+            const user = storage.getUser();
+            if (!user) {
+                document.getElementById('messageForm').style.display = 'none';
+                document.getElementById('loginPrompt').style.display = 'block';
+                return;
+            }
+            
+            const content = document.getElementById('messageContent').value.trim();
+            
+            if (!content) {
+                utils.showNotification('请输入留言内容', 'warning');
+                return;
+            }
+            
+            if (content.length > 500) {
+                utils.showNotification('留言内容不能超过500字', 'warning');
+                return;
+            }
+            
+            const newMessage = {
+                id: Date.now(),
+                username: user.username,
+                content: content,
+                time: new Date().toLocaleString(),
+                avatar: 'https://neeko-copilot.bytedance.net/api/text_to_image?prompt=cute%20user%20avatar%20cartoon%20style&image_size=square'
+            };
+            
+            storage.saveMessage(newMessage);
+            document.getElementById('messageContent').value = '';
+            document.getElementById('charCount').textContent = '0/500';
+            
+            utils.showNotification('留言发布成功！', 'success');
+            loadMessages();
+        }
+
+        function likeMessage(messageId) {
+            utils.showNotification('点赞成功！', 'success');
+        }
+
+        function replyMessage(messageId) {
+            utils.showNotification('回复功能开发中...', 'warning');
+        }
+
+        document.getElementById('messageContent').addEventListener('input', function() {
+            const length = this.value.length;
+            document.getElementById('charCount').textContent = `${length}/500`;
+            
+            if (length > 500) {
+                this.value = this.value.substring(0, 500);
+                document.getElementById('charCount').textContent = '500/500';
+            }
+        });
+
+        function updateCartCount() {
+            const cart = storage.getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function updateUserStatus() {
+            const user = storage.getUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username;
+                document.getElementById('userName').style.display = 'inline';
+                document.getElementById('loginLink').style.display = 'none';
+                document.getElementById('registerLink').style.display = 'none';
+            } else {
+                document.getElementById('messageForm').style.display = 'none';
+                document.getElementById('loginPrompt').style.display = 'block';
+            }
+        }
+
+        window.addEventListener('load', function() {
+            loadMessages();
+            updateCartCount();
+            updateUserStatus();
+        });
+    </script>
+</body>
+</html>

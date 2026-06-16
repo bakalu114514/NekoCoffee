@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫咖预约网站 - 注册</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group.half {
+            display: inline-block;
+            width: 48%;
+        }
+        
+        .form-group.half:first-child {
+            margin-right: 4%;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2 class="form-title">🐱 注册新账号</h2>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" placeholder="2-16位字母、数字或下划线">
+                <div class="error-message" id="usernameError"></div>
+                <div class="success-message" id="usernameSuccess"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" placeholder="至少6位，包含字母和数字">
+                <div class="error-message" id="passwordError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">确认密码</label>
+                <input type="password" id="confirmPassword" placeholder="请再次输入密码">
+                <div class="error-message" id="confirmPasswordError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">手机号码</label>
+                <input type="text" id="phone" placeholder="请输入手机号码">
+                <div class="error-message" id="phoneError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">邮箱</label>
+                <input type="email" id="email" placeholder="请输入邮箱地址">
+                <div class="error-message" id="emailError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="agreeTerms"> 我已阅读并同意<a href="#">《用户协议》</a>和<a href="#">《隐私政策》</a>
+                </label>
+                <div class="error-message" id="agreeError"></div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">注册</button>
+        </form>
+        
+        <div class="form-links" style="justify-content: center;">
+            <a href="login.html">已有账号？立即登录</a>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        const usernameInput = document.getElementById('username');
+        
+        usernameInput.addEventListener('blur', function() {
+            const username = this.value.trim();
+            const users = mockData.users;
+            
+            if (username) {
+                if (!utils.validateUsername(username)) {
+                    document.getElementById('usernameError').textContent = '用户名格式不正确';
+                    document.getElementById('usernameSuccess').textContent = '';
+                } else if (users.some(u => u.username === username)) {
+                    document.getElementById('usernameError').textContent = '用户名已存在';
+                    document.getElementById('usernameSuccess').textContent = '';
+                } else {
+                    document.getElementById('usernameError').textContent = '';
+                    document.getElementById('usernameSuccess').textContent = '✓ 用户名可用';
+                }
+            }
+        });
+        
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            
+            let isValid = true;
+            
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            document.getElementById('usernameSuccess').textContent = '';
+            
+            if (!username) {
+                document.getElementById('usernameError').textContent = '请输入用户名';
+                isValid = false;
+            } else if (!utils.validateUsername(username)) {
+                document.getElementById('usernameError').textContent = '用户名格式不正确';
+                isValid = false;
+            } else if (mockData.users.some(u => u.username === username)) {
+                document.getElementById('usernameError').textContent = '用户名已存在';
+                isValid = false;
+            }
+            
+            if (!password) {
+                document.getElementById('passwordError').textContent = '请输入密码';
+                isValid = false;
+            } else if (!utils.validatePassword(password)) {
+                document.getElementById('passwordError').textContent = '密码格式不正确（至少6位，包含字母和数字）';
+                isValid = false;
+            }
+            
+            if (!confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = '请确认密码';
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = '两次输入的密码不一致';
+                isValid = false;
+            }
+            
+            if (!phone) {
+                document.getElementById('phoneError').textContent = '请输入手机号码';
+                isValid = false;
+            } else if (!utils.validatePhone(phone)) {
+                document.getElementById('phoneError').textContent = '手机号码格式不正确';
+                isValid = false;
+            }
+            
+            if (!email) {
+                document.getElementById('emailError').textContent = '请输入邮箱';
+                isValid = false;
+            } else if (!utils.validateEmail(email)) {
+                document.getElementById('emailError').textContent = '邮箱格式不正确';
+                isValid = false;
+            }
+            
+            if (!agreeTerms) {
+                document.getElementById('agreeError').textContent = '请同意用户协议和隐私政策';
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            const newUser = {
+                id: Date.now(),
+                username: username,
+                password: password,
+                email: email,
+                phone: phone,
+                role: 'user'
+            };
+            
+            storage.addUser(newUser);
+            storage.setUser(newUser);
+            
+            utils.showNotification('注册成功！', 'success');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
